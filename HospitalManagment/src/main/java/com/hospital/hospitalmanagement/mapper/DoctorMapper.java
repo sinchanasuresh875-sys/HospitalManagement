@@ -13,7 +13,7 @@ public class DoctorMapper {
         dto.setName(doctor.getName());
         dto.setSpecialization(doctor.getSpecialization());
         dto.setEmail(doctor.getEmail());
-        dto.setPhone(doctor.getPhone());
+        dto.setAvailability(doctor.getAvailability());
         dto.setExperience(doctor.getExperience());
 
         return dto;
@@ -28,7 +28,7 @@ public class DoctorMapper {
         doctor.setName(dto.getName());
         doctor.setSpecialization(dto.getSpecialization());
         doctor.setEmail(dto.getEmail());
-        doctor.setPhone(dto.getPhone());
+        doctor.setAvailability(dto.getAvailability());
         doctor.setExperience(dto.getExperience());
 
         return doctor;
