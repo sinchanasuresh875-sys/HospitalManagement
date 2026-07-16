@@ -38,6 +38,7 @@ public class DoctorController {
     }
 
     @GetMapping
+    
     @Operation(summary = "Get all doctors", description = "Retrieves a list of all doctors")
     public ResponseEntity<List<DoctorDto>> getAllDoctors() {
         List<DoctorDto> doctors = doctorService.getAllDoctors();
