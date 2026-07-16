@@ -2,7 +2,6 @@ package com.hospital.hospitalmanagement.mapper;
 
 import com.hospital.hospitalmanagement.dto.DoctorDto;
 import com.hospital.hospitalmanagement.entity.Doctor;
-
 public class DoctorMapper {
 
 
