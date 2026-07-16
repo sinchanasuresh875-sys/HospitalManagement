@@ -27,7 +27,7 @@ public class DoctorDto {
     private String email;
 
     @NotBlank(message = "Availability is required")
-    @Size(min = 5, max = 255, message = "Availability must be between 5 and 255 characters")
+    @Pattern(regexp = "^(available today|on leave)$", message = "Availability must be either 'available today' or 'on leave'")
     private String availability;
 
     @Min(value = 0, message = "Experience cannot be negative")
