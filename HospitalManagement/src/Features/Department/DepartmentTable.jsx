@@ -1,11 +1,27 @@
 import React from "react";
 import { useDispatch } from "react-redux";
-import {
-  deleteDepartment,
-} from "../../Redux/Department/DepartmentSlice";
+import { deleteDepartment } from "../../Redux/Department/DepartmentSlice";
+import { deleteDepartment as deleteDepartmentAPI } from "../../Services/departmentservice";
 
 function DepartmentTable({ departments }) {
   const dispatch = useDispatch();
+  const handleDelete = async (id) => {
+
+    try {
+
+      await deleteDepartmentAPI(id);
+
+      dispatch(deleteDepartment(id));
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert("Delete failed");
+
+    }
+
+  };
 
   return (
     <div className="flex justify-center mt-5">
@@ -36,7 +52,7 @@ function DepartmentTable({ departments }) {
 
                 <button
                   className="bg-red-600 text-white px-3 py-1 rounded"
-                  onClick={() => dispatch(deleteDepartment(ele.id))}
+                  onClick={() => handleDelete(ele.id)}
                 >
                   Delete
                 </button>

@@ -2,17 +2,19 @@ import {
   LayoutDashboard,
   Building2,
   Users,
+  Stethoscope,
   Calendar,
-  CreditCard,
+  Cog,
 } from "lucide-react";
 
 function Sidebar({ activeView, setActiveView }) {
   const menuItems = [
     { key: "dashboard", label: "Dashboard", icon: <LayoutDashboard /> },
     { key: "department", label: "Department", icon: <Building2 /> },
-    { key: "doctor", label: "Doctors", icon: <Users /> },
+    { key: "doctor", label: "Doctors", icon: <Stethoscope /> },
+    { key: "patient", label: "Patient", icon: <Users /> },
     { key: "appointment", label: "Appointment", icon: <Calendar /> },
-    { key: "billing", label: "Billing", icon: <CreditCard /> },
+    { key: "settings", label: "Settings", icon: <Cog /> },
   ];
 
   return (
@@ -27,9 +29,8 @@ function Sidebar({ activeView, setActiveView }) {
             <li key={item.key}>
               <button
                 onClick={() => setActiveView(item.key)}
-                className={`flex items-center gap-3 w-full rounded-lg px-3 py-2 text-left transition ${
-                  isActive ? "bg-blue-800" : "hover:bg-blue-600"
-                }`}
+                className={`flex items-center gap-3 w-full rounded-lg px-3 py-2 text-left transition ${isActive ? "bg-blue-800" : "hover:bg-blue-600"
+                  }`}
               >
                 {item.icon}
                 <span>{item.label}</span>

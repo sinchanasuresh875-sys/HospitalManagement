@@ -1,10 +1,10 @@
 import React from 'react'
 import "tailwindcss";
-import Dashboard from './Common/Layout/Dashboard';
+import DashboardHome from './Common/Layout/DashboardHome';
 function App() {
   return (
     <div className="text-center">
-     <Dashboard/>
+      <DashboardHome />
     </div>
   )
 }

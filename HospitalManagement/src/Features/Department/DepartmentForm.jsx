@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { addDepartment } from "../../Redux/Department/DepartmentSlice";
+import { addDepartment as addDepartmentAPI } from "../../Services/departmentservice";
+
 
 function DepartmentForm({ closeForm }) {
   const dispatch = useDispatch();
@@ -11,7 +13,7 @@ function DepartmentForm({ closeForm }) {
 
   const [departmentName, setDepartmentName] = useState("");
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (departmentName.trim() === "") {
       alert("Enter Department Name");
       return;
@@ -21,13 +23,25 @@ function DepartmentForm({ closeForm }) {
       departments.length > 0
         ? Math.max(...departments.map((dept) => dept.id)) + 1
         : 1;
+    try {
 
-    dispatch(
-      addDepartment({
-        id: newId,
+      const response = await addDepartmentAPI({
         departmentName,
-      })
-    );
+      });
+
+      dispatch(addDepartment(response.data));
+
+      setDepartmentName("");
+
+      closeForm();
+
+    } catch (error) {
+
+      console.log(error);
+
+      alert("Failed to add department");
+
+    }
 
     setDepartmentName("");
     closeForm();

@@ -1,15 +1,36 @@
-import { useSelector } from "react-redux";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+
 import DepartmentTable from "./DepartmentTable";
 import DepartmentForm from "./DepartmentForm";
 
+import { getAllDepartments } from "../../Services/departmentservice";
+import { setDepartments } from "../../Redux/Department/DepartmentSlice";
+
 function DepartmentPage() {
+
+  const dispatch = useDispatch();
+
   const departments = useSelector(
     (state) => state.department.departments
   );
 
   const [showForm, setShowForm] = useState(false);
 
+  const fetchDepartments = async () => {
+    try {
+      const response = await getAllDepartments();
+
+      dispatch(setDepartments(response.data));
+
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchDepartments();
+  }, []);
 
   return (
     <div className="p-6">

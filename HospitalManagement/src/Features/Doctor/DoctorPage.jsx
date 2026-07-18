@@ -1,9 +1,32 @@
 import { useEffect, useState } from "react";
+
+import { useDispatch, useSelector } from "react-redux";
+
+
 import CommonButton from "../../Common/Buttons/Button";
-import { getAllDoctors, addDoctor, deleteDoctor } from "../../Services/doctorservice";
+
+
+import {
+  getAllDoctors,
+  addDoctor as addDoctorAPI,
+  deleteDoctor as deleteDoctorAPI
+
+} from "../../Services/doctorservice";
+
+
+import {
+  setDoctors,
+  addDoctor as addDoctorRedux,
+  deleteDoctor as deleteDoctorRedux
+
+} from "../../Redux/Doctor/DoctorSlice";
+
 
 function DoctorPage() {
-  const [doctors, setDoctors] = useState([]);
+  const dispatch = useDispatch();
+  const doctors = useSelector(
+    (state) => state.doctor.doctors
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -12,98 +35,128 @@ function DoctorPage() {
     name: "",
     specialization: "",
     experience: "",
-    availability: "available today",
+    availability: "",
     email: "",
   });
 
-  const fetchDoctors = async () => {
-    try {
-      setLoading(true);
-      const response = await getAllDoctors();
-
-      console.log("Response:", response);
-      console.log("Response.data:", response.data);
-
-      setDoctors(Array.isArray(response.data) ? response.data : []);
-      setError(null);
-    } catch (err) {
-      console.error("Error fetching doctors:", err);
-      setError("Failed to fetch doctors from backend. Please check if the backend is running.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const fetchDoctors = async () => {
+      try {
+        setLoading(true);
+        const response = await getAllDoctors();
+        console.log(response.data);
+        dispatch(
+          setDoctors(response.data)
+        );
+        setError(null);
+      }
+      catch (error) {
+        console.log(error);
+        setError(
+          "Failed to fetch doctors"
+        );
+      }
+      finally {
+        setLoading(false);
+      }
+    };
+
     fetchDoctors();
-  }, []);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
+  }, [dispatch]);
   const handleSubmit = async (e) => {
+
     e.preventDefault();
 
-    if (
-      !formData.name.trim() ||
-      !formData.specialization.trim() ||
-      !formData.email.trim()
-    ) {
-      alert("Please fill all required fields.");
-      return;
-    }
 
     const doctorData = {
       name: formData.name,
       specialization: formData.specialization,
       email: formData.email,
       experience: Number(formData.experience),
-      availability: formData.availability,
+      availability: formData.availability
     };
 
-    console.log("Sending:", doctorData);
 
     try {
-      await addDoctor(doctorData);
+
+
+      const response = await addDoctorAPI(doctorData);
+
+
+      dispatch(
+        addDoctorRedux(response.data)
+      );
+
 
       alert("Doctor Added Successfully");
 
-      fetchDoctors();
 
       setFormData({
         name: "",
         specialization: "",
         experience: "",
-        availability: "available today",
-        email: "",
+        availability: "",
+        email: ""
       });
 
-      setShowForm(false);
-    } catch (err) {
-      console.error(err);
 
-      console.log("Status:", err.response?.status);
-      console.log("Errors:", err.response?.data.errors);
-      console.log(JSON.stringify(err.response?.data, null, 2));
-      alert(JSON.stringify(err.response?.data));
+      setShowForm(false);
+
+
     }
+    catch (error) {
+
+      console.log(error);
+
+      alert("Failed to add doctor");
+
+    }
+
+
   };
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
   const handleDelete = async (id) => {
-    if (!window.confirm("Delete this doctor?")) return;
+
+
+    if (!window.confirm("Delete this doctor?"))
+      return;
+
 
     try {
-      await deleteDoctor(id);
 
-      alert("Doctor Deleted Successfully");
 
-      fetchDoctors();
-    } catch (err) {
-      console.error(err);
+      await deleteDoctorAPI(id);
 
-      alert("Delete Failed");
+
+      // remove from redux
+
+      dispatch(
+        deleteDoctorRedux(id)
+      );
+
+
+
+      alert(
+        "Doctor Deleted Successfully"
+      );
+
+
+
     }
+    catch (error) {
+
+      console.log(error);
+
+      alert(
+        "Delete Failed"
+      );
+
+    }
+
   };
 
   const totalDoctors = doctors.length;
