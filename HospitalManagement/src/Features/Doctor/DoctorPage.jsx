@@ -63,54 +63,64 @@ function DoctorPage() {
 
     fetchDoctors();
   }, [dispatch]);
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
 
-    e.preventDefault();
-
-
-    const doctorData = {
-      name: formData.name,
-      specialization: formData.specialization,
-      email: formData.email,
-      experience: Number(formData.experience),
-      availability: formData.availability
-    };
+  e.preventDefault();
 
 
-    try {
+  const doctorData = {
+    name: formData.name.trim(),
+    specialization: formData.specialization.trim(),
+    email: formData.email.trim(),
+    experience: Number(formData.experience),
+    availability: formData.availability
+  };
 
 
-      const response = await addDoctorAPI(doctorData);
+  if (
+    !doctorData.name ||
+    !doctorData.specialization ||
+    !doctorData.email ||
+    !doctorData.availability ||
+    !doctorData.experience
+  ) {
+    alert("Please fill all fields");
+    return;
+  }
 
 
-      dispatch(
-        addDoctorRedux(response.data)
-      );
+  try {
+
+    const response = await addDoctorAPI(doctorData);
 
 
-      alert("Doctor Added Successfully");
+    dispatch(
+      addDoctorRedux(response.data)
+    );
 
 
-      setFormData({
-        name: "",
-        specialization: "",
-        experience: "",
-        availability: "",
-        email: ""
-      });
+    alert("Doctor Added Successfully");
 
 
-      setShowForm(false);
+    setFormData({
+      name: "",
+      specialization: "",
+      experience: "",
+      availability: "",
+      email: ""
+    });
 
 
-    }
-    catch (error) {
+    setShowForm(false);
 
-      console.log(error);
 
-      alert("Failed to add doctor");
+  } catch (error) {
 
-    }
+    console.log("Add Doctor Error:", error.response?.data || error.message);
+
+    alert("Failed to add doctor");
+
+  }
 
 
   };

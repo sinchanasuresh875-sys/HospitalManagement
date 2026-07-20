@@ -7,8 +7,10 @@ import DepartmentPage from "../../Features/Department/DepartmentPage";
 import Footer from "./Footer";
 import AppointmentPage from "../../Features/Appointment/AppointmentPage";
 import HospitalProfile from "../../Features/HospitalProfile";
+import DashboardPage from "../../Features/Dashboardpage";
 
 function DashboardHome() {
+     const username = localStorage.getItem("username");
     const [activeView, setActiveView] = useState("dashboard");
     const renderContent = () => {
 
@@ -22,14 +24,14 @@ function DashboardHome() {
             case "department":
                 return <DepartmentPage />;
 
-            case "appoitment":
+            case "appointment":
                 return <AppointmentPage />;
 
             case "settings":
                 return <HospitalProfile />;
 
             default:
-                return <AppointmentPage />;
+                return <DashboardPage />;
         }
     };
 
@@ -43,7 +45,6 @@ function DashboardHome() {
                     activeView={activeView}
                     setActiveView={setActiveView}
                 />
-
                 <div className="flex-1 flex flex-col overflow-hidden">
 
                     <Navbar />
